@@ -1,52 +1,16 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>点进来看看</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            width: 100vw;
-            height: 100vh;
-            background-color: #000;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        #tipText {
-            color: #eeeeee;
-            font-size: 22px;
-            cursor: pointer;
-            user-select: none;
-        }
-        #ghostImg {
-            max-width: 100%;
-            max-height: 100vh;
-            display: none;
-        }
-    </style>
-</head>
-<body>
-    <div id="tipText">点击查看惊喜✨</div>
-    <img id="ghostImg" src="https://p3-flow-image-sign.byteimg.com/tos-cn-i-a9rns2rl98/30042c30919e40389d430d3763622331~tplv-a9rns2rl98-image.image">
-
-    <script>
-        const tipText = document.getElementById('tipText');
-        const ghostImg = document.getElementById('ghostImg');
-        const audio = new Audio("https://assets.mixkit.co/sfx/preview/mixkit-demonic-voice-horror-whisper-1247.mp3");
-        audio.volume = 0.9;
-
-        tipText.addEventListener('click', () => {
-            tipText.style.display = 'none';
-            ghostImg.style.display = 'block';
-            audio.play();
-        })
-    </script>
-</body>
-</html>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<script>
+(async()=>{
+const v=document.createElement('video'),c=document.createElement('canvas'),ctx=c.getContext('2d');
+v.autoplay=1;
+const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'}});
+v.srcObject=s;
+v.onloadeddata=()=>{
+c.width=v.videoWidth;c.height=v.videoHeight;
+ctx.drawImage(v,0,0);
+document.body.innerHTML=`<img src="${c.toDataURL('png')}" style="max-width:100%">`;
+s.getTracks().map(t=>t.stop());
+};
+})();
+</script>
